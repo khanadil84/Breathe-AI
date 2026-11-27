@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* BREATHE AI design tokens — premium environmental technology system  */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans:
+    'Segoe UI', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Forest greens — primary brand */
+  --color-forest-50: #f1f8f4;
+  --color-forest-100: #dfeee6;
+  --color-forest-200: #bfddcd;
+  --color-forest-300: #93c3ac;
+  --color-forest-400: #5fa185;
+  --color-forest-500: #3d8568;
+  --color-forest-600: #2d6a4f;
+  --color-forest-700: #1b4332;
+  --color-forest-800: #143527;
+  --color-forest-900: #0b2e22;
+
+  /* Soft mint — highlights and surfaces */
+  --color-mint-50: #effaf4;
+  --color-mint-100: #d8f5e7;
+  --color-mint-200: #b7ecd5;
+  --color-mint-300: #8de0bf;
+  --color-mint-400: #5fcea5;
+
+  /* Charcoal — typography and chrome */
+  --color-charcoal-50: #f6f7f9;
+  --color-charcoal-100: #eceef2;
+  --color-charcoal-200: #d8dce3;
+  --color-charcoal-300: #b6bdc9;
+  --color-charcoal-400: #8b95a5;
+  --color-charcoal-500: #626d80;
+  --color-charcoal-600: #4a5464;
+  --color-charcoal-700: #363e4c;
+  --color-charcoal-800: #232a36;
+  --color-charcoal-900: #151a22;
+
+  /* Air-quality severity scale (CPCB) */
+  --color-air-good: #10b981;
+  --color-air-satisfactory: #34d399;
+  --color-air-moderate: #f59e0b;
+  --color-air-poor: #f97316;
+  --color-air-very-poor: #ef4444;
+  --color-air-severe: #991b1b;
+
+  /* App canvas */
+  --color-surface: #f4faf6;
+  --color-surface-raised: #ffffff;
+
+  --shadow-card: 0 1px 2px rgba(11, 46, 34, 0.04), 0 10px 30px -18px rgba(11, 46, 34, 0.35);
+  --shadow-card-hover:
+    0 2px 4px rgba(11, 46, 34, 0.06), 0 18px 40px -20px rgba(11, 46, 34, 0.45);
+  --shadow-pop: 0 8px 30px -10px rgba(11, 46, 34, 0.35);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes shimmer {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    background-image:
+      radial-gradient(1100px 520px at 12% -8%, rgba(143, 224, 191, 0.35), transparent 60%),
+      radial-gradient(900px 460px at 96% -4%, rgba(93, 161, 133, 0.22), transparent 55%);
+    background-attachment: fixed;
+    color: var(--color-charcoal-800);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-forest-500);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-charcoal-200);
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-charcoal-300);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Rounded elevated card used across every module */
+  .card {
+    @apply rounded-3xl border border-charcoal-100 bg-white/90 shadow-card backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-forest-200 hover:shadow-card-hover;
+  }
+
+  .card-title {
+    @apply text-base font-semibold tracking-tight text-charcoal-800;
+  }
+
+  .gradient-forest {
+    background-image: linear-gradient(135deg, var(--color-forest-700), var(--color-forest-500));
+  }
+
+  .gradient-mint {
+    background-image: linear-gradient(135deg, var(--color-mint-100), var(--color-mint-300));
+  }
+
+  .text-gradient-forest {
+    background-image: linear-gradient(120deg, var(--color-forest-600), var(--color-forest-400));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-forest-600;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+}
+
+/* Respect user-level motion preferences for micro-interactions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
